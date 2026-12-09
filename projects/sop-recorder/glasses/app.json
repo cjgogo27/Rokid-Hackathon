@@ -1,0 +1,8 @@
+{
+  "agentName": "随手成册",
+  "agentDesc": "戴着眼镜演示操作，按实拍关键帧生成可逐步回看的图文操作手册。",
+  "entryPagePath": "pages/index/index",
+  "pages": ["pages/index/index"],
+  "permissions": ["CAMERA", "INTERNET", "CREATE_MEDIA_IMAGES"],
+  "window": { "navigationBarTitleText": "随手成册" }
+}

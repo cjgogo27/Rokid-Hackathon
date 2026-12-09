@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco model="ehr21g_half">
+  <compiler angle="radian" meshdir="../meshes/" />
+  <!-- EHR21 control baseline with EHR21G-specific base and terminal meshes. -->
+  <option timestep="0.0005" iterations="200" tolerance="1e-10" solver="Newton" gravity="0 0 -9.81" />
+  <size njmax="500" nconmax="100" />
+  <visual>
+    <quality shadowsize="4096" />
+    <map znear="0.05" />
+    <global offwidth="3840" offheight="3840" />
+  </visual>
+  <default>
+    <joint limited="true" damping="0.01" frictionloss="0.01" armature="0.01" />
+    <motor ctrllimited="true" />
+    <geom condim="3" contype="1" conaffinity="15" solref="0.001 2" friction="0.9 0.2 0.2" />
+    <equality solref="0.0005 2" solimp="0.9999 0.9999 0.001 0.5 2" />
+    <default class="visualgeom">
+      <geom material="visualgeom" condim="3" contype="0" conaffinity="0" />
+    </default>
+    <default class="fake_joint_param">
+      <joint damping="0.1" frictionloss="0.01" armature="0.0" />
+    </default>
+    <default class="4315-P2-36_torso-1">
+      <joint damping="0.15" frictionloss="0.30" armature="0.0324" />
+    </default>
+    <default class="4315-P2-36_torso-2">
+      <joint damping="0.15" frictionloss="0.30" armature="0.0324" />
+    </default>
+    <default class="4315-P2-36_torso-3">
+      <joint damping="0.15" frictionloss="0.30" armature="0.0324" />
+    </default>
+    <default class="6408-P2-30.25H_arm-1">
+      <joint damping="0.15" frictionloss="0.25" armature="0.0576489" />
+    </default>
+    <default class="4310-P2-36H_arm-2">
+      <joint damping="0.1" frictionloss="0.15" armature="0.023328" />
+    </default>
+    <default class="4310-P2-36H_arm-3">
+      <joint damping="0.1" frictionloss="0.15" armature="0.023328" />
+    </default>
+    <default class="4310-P2-36H_arm-4">
+      <joint damping="0.1" frictionloss="0.15" armature="0.023328" />
+    </default>
+    <default class="4310-P2-36H_arm-5">
+      <joint damping="0.1" frictionloss="0.15" armature="0.023328" />
+    </default>
+    <default class="2806-P2-36_arm-6">
+      <joint damping="0.05" frictionloss="0.03" armature="0.00552" />
+    </default>
+    <default class="2806-P2-36_arm-7">
+      <joint damping="0.05" frictionloss="0.03" armature="0.00552" />
+    </default>
+    <default class="2806-P2-36_neck-1">
+      <joint damping="0.05" frictionloss="0.03" armature="0.00552" />
+    </default>
+    <default class="2806-P2-36_neck-2">
+      <joint damping="0.05" frictionloss="0.03" armature="0.00552" />
+    </default>
+  </default>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="512" />
+    <texture name="texplane" type="2d" builtin="checker" rgb1=".2 .3 .4" rgb2=".1 0.15 0.2" width="512" height="512" mark="cross" markrgb=".8 .8 .8" />
+    <material name="matplane" reflectance="0" texture="texplane" texrepeat="1 1" texuniform="true" />
+    <mesh content_type="model/stl" name="base_link_simplified" file="base_link_simplified.STL" />
+    <mesh name="gemini305_l1_simplified" content_type="model/stl" file="gemini305_l1_simplified.STL" />
+    <mesh name="gemini305_l2_simplified" content_type="model/stl" file="gemini305_l2_simplified.STL" />
+    <mesh content_type="model/stl" name="gemini336l_l1_simplified" file="ehr21/gemini336l_l1_simplified.STL" />
+    <mesh content_type="model/stl" name="l_arm_l1_simplified" file="ehr21/l_arm_l1_simplified.STL" />
+    <mesh content_type="model/stl" name="l_arm_l2_simplified" file="ehr21/l_arm_l2_simplified.STL" />
+    <mesh content_type="model/stl" name="l_arm_l3_simplified" file="ehr21/l_arm_l3_simplified.STL" />
+    <mesh content_type="model/stl" name="l_arm_l4_simplified" file="ehr21/l_arm_l4_simplified.STL" />
+    <mesh content_type="model/stl" name="l_arm_l51_simplified" file="ehr21/l_arm_l51_simplified.STL" />
+    <mesh content_type="model/stl" name="l_arm_l52_simplified" file="ehr21/l_arm_l52_simplified.STL" />
+    <mesh content_type="model/stl" name="l_arm_l5_simplified" file="ehr21/l_arm_l5_simplified.STL" />
+    <mesh content_type="model/stl" name="l_arm_l6_simplified" file="ehr21/l_arm_l6_simplified.STL" />
+    <mesh name="l_arm_l7_simplified" content_type="model/stl" file="l_arm_l7_simplified.STL" />
+    <mesh name="l_fg_l0_simplified" content_type="model/stl" file="l_fg_l0_simplified.STL" />
+    <mesh name="l_fg_l1_simplified" content_type="model/stl" file="l_fg_l1_simplified.STL" />
+    <mesh content_type="model/stl" name="neck_l1_simplified" file="ehr21/neck_l1_simplified.STL" />
+    <mesh content_type="model/stl" name="neck_l2_simplified" file="ehr21/neck_l2_simplified.STL" />
+    <mesh content_type="model/stl" name="r_arm_l1_simplified" file="ehr21/r_arm_l1_simplified.STL" />
+    <mesh content_type="model/stl" name="r_arm_l2_simplified" file="ehr21/r_arm_l2_simplified.STL" />
+    <mesh content_type="model/stl" name="r_arm_l3_simplified" file="ehr21/r_arm_l3_simplified.STL" />
+    <mesh content_type="model/stl" name="r_arm_l4_simplified" file="ehr21/r_arm_l4_simplified.STL" />
+    <mesh content_type="model/stl" name="r_arm_l51_simplified" file="ehr21/r_arm_l51_simplified.STL" />
+    <mesh content_type="model/stl" name="r_arm_l52_simplified" file="ehr21/r_arm_l52_simplified.STL" />
+    <mesh content_type="model/stl" name="r_arm_l5_simplified" file="ehr21/r_arm_l5_simplified.STL" />
+    <mesh content_type="model/stl" name="r_arm_l6_simplified" file="ehr21/r_arm_l6_simplified.STL" />
+    <mesh name="r_arm_l7_simplified" content_type="model/stl" file="r_arm_l7_simplified.STL" />
+    <mesh name="r_fg_l0_simplified" content_type="model/stl" file="r_fg_l0_simplified.STL" />
+    <mesh name="r_fg_l1_simplified" content_type="model/stl" file="r_fg_l1_simplified.STL" />
+    <mesh content_type="model/stl" name="torso_l1_simplified" file="ehr21/torso_l1_simplified.STL" />
+    <mesh content_type="model/stl" name="torso_l2_simplified" file="ehr21/torso_l2_simplified.STL" />
+    <mesh content_type="model/stl" name="torso_l31_simplified" file="ehr21/torso_l31_simplified.STL" />
+    <mesh content_type="model/stl" name="torso_l32_simplified" file="ehr21/torso_l32_simplified.STL" />
+    <mesh content_type="model/stl" name="torso_l33_simplified" file="ehr21/torso_l33_simplified.STL" />
+    <mesh content_type="model/stl" name="torso_l34_simplified" file="ehr21/torso_l34_simplified.STL" />
+    <mesh content_type="model/stl" name="torso_l3_convex" file="ehr21/torso_l3_convex.STL" />
+    <mesh content_type="model/stl" name="torso_l3_simplified" file="ehr21/torso_l3_simplified.STL" />
+  </asset>
+  <worldbody>
+    <light directional="true" diffuse=".4 .4 .4" specular=".1 .1 .1" pos="0 0 5" dir="0 0 -1" castshadow="false" />
+    <light directional="true" diffuse=".6 .6 .6" specular=".2 .2 .2" pos="0 0 4" dir="0 0 -1" />
+    <geom name="ground" type="plane" size="0 0 1" pos="0.001 0 0" material="matplane" condim="1" conaffinity="15" />
+    <body name="base_link" pos="0.15 0 0.588729">
+      <joint name="floating_base_joint_x" type="slide" axis="1 0 0" limited="false" damping="0.0" frictionloss="0.0" armature="0.0" />
+      <joint name="floating_base_joint_y" type="slide" axis="0 1 0" limited="false" damping="0.0" frictionloss="0.0" armature="0.0" />
+      <joint name="floating_base_joint_z" type="slide" axis="0 0 1" limited="false" damping="0.0" frictionloss="0.0" armature="0.0" />
+      <joint name="floating_base_joint_ball" type="ball" limited="false" damping="0.0" frictionloss="0.0" armature="0.0" />
+      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.75294 0.75294 0.75294 1" mesh="base_link_simplified" />
+      <geom type="box" pos="0.145 0 -0.455" euler="0 0 0" size="0.3 0.35 0.03" rgba="0.75294 0.75294 0.75294 0" />
+      <geom type="box" pos="0.000 0 -0.2135" euler="0 0 0" size="0.05 0.05 0.2045" rgba="0.75294 0.75294 0.75294 0" />
+      <geom type="box" pos="-0.030 0 -0.018" euler="0 0 0" size="0.105 0.075 0.05" rgba="0.75294 0.75294 0.75294 0" />
+      <geom type="sphere" pos="-0.14853 -0.29678 -0.55725" size="0.0315" rgba="0.75294 0.75294 0.75294 0" />
+      <geom type="sphere" pos="-0.10203 0.34327 -0.55725" size="0.0315" rgba="0.75294 0.75294 0.75294 0" />
+      <geom type="sphere" pos="0.39153 -0.34327 -0.55725" size="0.0315" rgba="0.75294 0.75294 0.75294 0" />
+      <geom type="sphere" pos="0.43803 0.29678 -0.55725" size="0.0315" rgba="0.75294 0.75294 0.75294 0" />
+      <inertial pos="0.10983 2.2425e-07 -0.39765" quat="0.500032663647 0.500032663647 -0.499967334219 0.499967334219" mass="29.574" diaginertia="0.811870002392 0.671779997608 0.25047" />
+      <site name="imu_1" size="0.01" pos="0.0255 0 0" />
+      <body name="torso_l1" pos="0 0 0.035">
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.75294 0.75294 0.75294 1" mesh="torso_l1_simplified" />
+        <inertial pos="0.0116072100473 -0.000729410986984 0.0164075177456" quat="0.00549803988679 0.857592459983 -0.0033471289594 0.514289549636" mass="0.165914491812" diaginertia="7.76647613485e-05 5.26179256006e-05 5.16203646916e-05" />
+        <joint name="torso_1" pos="0 0 0" axis="0 0 1" range="-2.007 2.007" actuatorfrcrange="-75 75" class="4315-P2-36_torso-1" />
+        <body name="torso_l2" pos="0 0 0.037">
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.75294 0.75294 0.75294 1" mesh="torso_l2_simplified" />
+          <inertial pos="-0.0014333143287 0.000859836457708 1.173774411e-10" quat="0.499690453335 0.500309355145 -0.499690453335 0.500309355145" mass="0.0798308108893" diaginertia="1.06792419036e-05 9.86222576901e-06 6.96040394238e-06" />
+          <joint name="torso_2" pos="0 0 0" axis="1 0 0" range="-0.297 0.297" actuatorfrcrange="-75 75" class="fake_joint_param" />
+          <body name="torso_l3">
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.75294 0.75294 0.75294 1" mesh="torso_l3_simplified" />
+            <geom type="mesh" mesh="torso_l3_convex" rgba="0.75294 0.75294 0.75294 0" />
+            <inertial pos="-0.00233175198939 -0.00864447960929 0.235870072004" quat="0.775847342428 0.630918682452 -0.00146323514886 0.000613451364835" mass="11.6874781199" diaginertia="0.0829223682318 0.0520163886365 0.0475521056056" />
+            <joint name="torso_3" pos="0 0 0" axis="0 1 0" range="-0.244 0.506" actuatorfrcrange="-75 75" class="fake_joint_param" />
+            <body name="neck_l1" pos="0.00011888 0 0.47625" quat="1 0 0 0">
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.75294 0.75294 0.75294 1" mesh="neck_l1_simplified" />
+              <inertial pos="4.02821775736e-06 0.00854869214998 0.0413575834635" quat="0.685645741267 -0.176730577568 0.175723229863 0.683942663475" mass="0.193164516153" diaginertia="7.5265800492e-05 7.10816864196e-05 6.06177947264e-05" />
+              <joint name="neck_1" pos="0 0 0" axis="0 0 1" range="-1.571 1.571" actuatorfrcrange="-20 20" class="2806-P2-36_neck-1" />
+              <body name="neck_l2" pos="0 0.022 0.048">
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86667 0.9098 1 1" mesh="neck_l2_simplified" />
+                <geom type="sphere" pos="0.006 -0.022 0.090" size="0.100" rgba="0.86667 0.9098 1 0" />
+                <inertial pos="0.0317724297523 -0.0199288967249 0.068988530797" quat="0.461629585818 0.552599920382 0.51678899628 0.463098895287" mass="0.802962321353" diaginertia="0.00352377225706 0.00307766594594 0.00285731897461" />
+                <joint name="neck_2" pos="0 0 0" axis="0 1 0" range="-0.436 0.436" actuatorfrcrange="-20 20" class="2806-P2-36_neck-2" />
+                <body name="gemini336l_l1" pos="0.115635 0.0255 0.102948" quat="0.40558 -0.579228 0.579228 -0.40558">
+                  <!-- 头部 Gemini 336L：真机 1280x800, H94°/V68° (fx≈596.8, fy≈593.0) -->
+                  <camera name="head" pos="0.047500 0.000000 0.005000" quat="0 1 0 0" focal="0.466258 0.741281" sensorsize="1 1"  resolution="1280 800" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="gemini336l_l1_simplified" />
+                  <site name="gemini336l_l1_site" size="0.01" pos="0 0 0" />
+                </body>
+              </body>
+            </body>
+            <body name="l_arm_l1" pos="0 0.1449 0.3613" quat="0.984807 0.17365 0 0">
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86667 0.9098 1 1" mesh="l_arm_l1_simplified" />
+              <geom type="cylinder" pos="0 0.055 0" euler="-1.570796 -1.570796 -1.570796" size="0.040 0.037" rgba="0.86667 0.9098 1 0" />
+              <inertial pos="0.0017370391679 0.0484880668987 0.000541519237631" quat="0.70493745838 -0.0130135488369 -0.0166887572828 0.708953674579" mass="0.416261709018" diaginertia="0.000386740634791 0.00030263724548 0.000260456492884" />
+              <joint name="l_arm_1" pos="0 0 0" axis="0 1 0" range="-3.142 1.883" actuatorfrcrange="-100 100" class="6408-P2-30.25H_arm-1" />
+              <body name="l_arm_l2" pos="0 0.06 0" quat="0.984807392725 -0.173650220946 0 0">
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.75294 0.75294 0.75294 1" mesh="l_arm_l2_simplified" />
+                <geom type="cylinder" pos="0 0.013 -0.092" euler="0 0 0" size="0.033 0.04" rgba="0.75294 0.75294 0.75294 0" />
+                <inertial pos="0.00134095017471 0.0100947620314 -0.0793030776797" quat="0.997567189191 0.0680792923895 0.0121138620006 -0.00884122985565" mass="0.726353282876" diaginertia="0.000904979161333 0.000847223979905 0.000415650531086" />
+                <joint name="l_arm_2" pos="0 0 0" axis="1 0 0" range="-0.087 2.88" actuatorfrcrange="-75 75" class="4310-P2-36H_arm-2" />
+                <body name="l_arm_l3" pos="0.00049896 0.012 -0.1218" quat="1 0 0 0">
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.52941 0.72549 1 1" mesh="l_arm_l3_simplified" />
+                  <geom type="cylinder" pos="0.0115 0 -0.1442" euler="1.5708 0 0" size="0.039 0.03" rgba="0.52941 0.72549 1 0" />
+                  <inertial pos="0.00913945550523 0.00262775744052 -0.125103076117" quat="0.998488676135 -4.1085075274e-05 -0.0548635261826 0.00321798639702" mass="0.688639987752" diaginertia="0.000982877436984 0.000940609382069 0.00035539598248" />
+                  <joint name="l_arm_3" pos="0 0 0" axis="0 0 1" range="-2.304 2.304" actuatorfrcrange="-36 36" class="4310-P2-36H_arm-3" />
+                  <body name="l_arm_l4" pos="0.0115 0 -0.1442">
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="l_arm_l4_simplified" />
+                    <geom type="cylinder" pos="-0.01 0 -0.087" euler="0 0 0" size="0.039 0.024" rgba="0.79216 0.81961 0.93333 0" />
+                    <inertial pos="-0.0109198472867 0.00375416268389 -0.073912389128" quat="0.701894553414 -0.0131699367579 0.120511601143 0.70188855429" mass="0.60075393318" diaginertia="0.000476643680285 0.000419342746248 0.000341952049853" />
+                    <joint name="l_arm_4" pos="0 0 0" axis="0 1 0" range="-2.356 0.175" actuatorfrcrange="-36 36" class="4310-P2-36H_arm-4" />
+                    <body name="l_arm_l5" pos="-0.0115 0 -0.1068">
+                      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 0.86667 0.27843 1" mesh="l_arm_l5_simplified" />
+                      <geom type="cylinder" pos="0 0 -0.038" euler="0 0 0" size="0.035 0.0175" rgba="1 0.86667 0.27843 0" />
+                      <inertial pos="0.000277258573877 0.000501139975156 -0.0465381620857" quat="0.705658487223 -0.00941858087774 -0.00741105741534 0.708450750562" mass="0.288996184253" diaginertia="0.000338429384336 0.000263795363476 0.000164806646607" />
+                      <joint name="l_arm_5" pos="0 0 0" axis="0 0 1" range="-2.269 2.269" actuatorfrcrange="-36 36" class="4310-P2-36H_arm-5" />
+                      <body name="l_arm_l51" pos="0 0.0144 -0.0667" quat="1 0 0 0">
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86667 0.9098 1 1" mesh="l_arm_l51_simplified" />
+                        <inertial pos="-0.000190387775211 0.00200571721718 -2.22044604925e-16" quat="0.503271451784 0.503271451784 0.496707001983 0.496707001983" mass="0.00464101579135" diaginertia="6.84801327786e-07 4.69147846156e-07 2.29348825646e-07" />
+                        <joint name="l_arm_51" pos="0 0 0" axis="0 1 0" range="-0.785 0.785" actuatorfrcrange="-36 36" />
+                        <body name="l_arm_l52" pos="-0.015 0.008 0">
+                          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86667 0.9098 1 1" mesh="l_arm_l52_simplified" />
+                          <inertial pos="4.4408920985e-16 0.00130652519397 -0.0274997497207" quat="0.706796976099 0.0209292755929 -0.0209292755929 0.706796976099" mass="0.00741026715279" diaginertia="3.65851585994e-06 3.61466181927e-06 7.79256132025e-08" />
+                          <joint name="l_arm_52" pos="0 0 0" axis="0 1 0" range="-0.785 0.785" actuatorfrcrange="-36 36" />
+                        </body>
+                      </body>
+                      <body name="l_arm_l6" pos="0 -0.0001 -0.1217">
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="l_arm_l6_simplified" />
+                        <geom type="cylinder" pos="0 0 0" euler="0 1.57 0" size="0.023 0.0225" rgba="0.79216 0.81961 0.93333 0" />
+                        <inertial pos="-0.00151782022797 -0.000266288160077 -0.000213081048197" quat="0.700153449525 0.712889923181 0.0185110179867 -0.0350777245272" mass="0.0539477644305" diaginertia="2.02741511076e-05 1.89566329983e-05 1.52567084505e-05" />
+                        <joint name="l_arm_6" pos="0 0 0" axis="0 1 0" range="-0.785 0.785" actuatorfrcrange="-36 36" class="2806-P2-36_arm-6" />
+                        <body name="l_arm_l7">
+                          <!-- 左腕 Gemini 305：真机 640x480, H94°/V68° (fx≈298.4, fy≈355.8) -->
+                          <camera name="left_wrist" pos="0.009000 0.000000 0.005000" quat="1 0 0 0" focal="0.466258 0.741281" sensorsize="1 1"  resolution="640 480" />
+                          <inertial pos="0.0053293 0.0105987 -0.0850028" quat="0.813172 -0.272601 0.213464 0.467839" mass="0.560897" diaginertia="0.00204443 0.00202424 0.000300132" />
+                          <joint name="l_arm_7" pos="0 0 0" axis="1 0 0" range="-1.047 1.047" actuatorfrcrange="-36 36" class="2806-P2-36_arm-7" />
+                          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86667 0.9098 1 1" mesh="l_arm_l7_simplified" />
+                          <geom size="0.0398925 0.051919" pos="0.0541305 0.000760517 -0.127676" quat="0.593543 -0.352111 -0.348422 0.634293" type="cylinder" rgba="0.86667 0.9098 1 0" />
+                          <geom size="0.0323556 0.051375" pos="-0.000828502 0.000388236 -0.0362741" quat="0.707657 -0.0113899 -0.00504953 0.706446" type="cylinder" rgba="0.86667 0.9098 1 0" />
+                          <geom size="0.0376679 0.0374204 0.0259614" pos="-0.010368 0.000131583 -0.117901" quat="0.511977 -0.479332 -0.477931 0.528869" type="box" rgba="0.86667 0.9098 1 0" />
+                          <geom pos="0.0767775 -0.009 -0.13991" quat="0.206738 -0.67621 -0.67621 0.206738" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="gemini305_l2_simplified" />
+                          <body name="l_fg_l0" pos="-0.0245 0.025 -0.11331">
+                            <inertial pos="0.0119532 0.00188009 -0.0455402" quat="0.953545 0.0127798 -0.00630316 -0.300915" mass="0.0762846" diaginertia="2.99925e-05 2.85433e-05 6.63569e-06" />
+                            <joint name="l_fg_0" pos="0 0 0" axis="1 0 0" range="-0.1299 0.9076" actuatorfrcrange="-12 12" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="l_fg_l0_simplified" />
+                            <geom size="0.0308611 0.0110434 0.00905205" pos="0.0238425 0.00123456 -0.127474" quat="-0.460722 0.530723 -0.538312 -0.465068" type="box" rgba="1 1 1 0" />
+                            <geom size="0.032059 0.0226363 0.0194726" pos="0.0201121 0.0145596 -0.0694704" quat="-0.379918 0.433549 0.559066 0.595939" type="box" rgba="1 1 1 0" />
+                          </body>
+                          <body name="l_fg_l1" pos="-0.0245 -0.025 -0.11331">
+                            <inertial pos="0.0113557 -0.00121336 -0.0417627" quat="0.967624 -0.0120592 -0.00709364 0.252009" mass="0.0834159" diaginertia="3.07723e-05 2.8775e-05 7.32267e-06" />
+                            <joint name="l_fg_1" pos="0 0 0" axis="1 0 0" range="-0.9076 0.1299" actuatorfrcrange="-12 12" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="l_fg_l1_simplified" />
+                            <geom size="0.0308513 0.0110258 0.00905525" pos="0.0238768 -0.00121233 -0.127477" quat="0.464397 0.538056 -0.531493 0.46081" type="box" rgba="1 1 1 0" />
+                            <geom size="0.0320617 0.0226488 0.0194651" pos="0.0201182 -0.0145672 -0.0694645" quat="-0.379879 -0.433243 0.558961 -0.596284" type="box" rgba="1 1 1 0" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="r_arm_l1" pos="0 -0.1449 0.3613" quat="0.984807 -0.17365 0 0">
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86667 0.9098 1 1" mesh="r_arm_l1_simplified" />
+              <geom type="cylinder" pos="0 -0.055 0" euler="-1.570796 -1.570796 -1.570796" size="0.040 0.037" rgba="0.86667 0.9098 1 0" />
+              <inertial pos="0.00151485551262 -0.0486762988245 0.000806730792844" quat="0.709105252475 0.0151673449625 0.00850386854607 0.704888201617" mass="0.422624980088" diaginertia="0.000386806446798 0.000302667410761 0.000260552147048" />
+              <joint name="r_arm_1" pos="0 0 0" axis="0 1 0" range="-3.142 1.883" actuatorfrcrange="-100 100" class="6408-P2-30.25H_arm-1" />
+              <body name="r_arm_l2" pos="0 -0.06 0" quat="0.984807392725 0.173650220946 0 0">
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.77647 0.75686 0.73725 1" mesh="r_arm_l2_simplified" />
+                <geom type="cylinder" pos="0 -0.013 -0.092" euler="0 0 0" size="0.033 0.04" rgba="0.77647 0.75686 0.73725 0" />
+                <inertial pos="0.0012905784945 -0.0100953335489 -0.0793027087501" quat="0.99758346008 -0.0680866844149 0.0113388492197 0.00792931770567" mass="0.726360341995" diaginertia="0.000904944626848 0.000847220903782 0.000415676596072" />
+                <joint name="r_arm_2" pos="0 0 0" axis="1 0 0" range="-2.88 0.087" actuatorfrcrange="-75 75" class="4310-P2-36H_arm-2" />
+                <body name="r_arm_l3" pos="0.00050105 -0.012 -0.1218" quat="1 0 0 0">
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.52941 0.72549 1 1" mesh="r_arm_l3_simplified" />
+                  <geom type="cylinder" pos="0.0115 0 -0.1442" euler="1.5708 0 0" size="0.039 0.03" rgba="0.52941 0.72549 1 0" />
+                  <inertial pos="0.00910424072973 -0.00262889296772 -0.125114435831" quat="0.998487037419 -0.000294387898022 -0.0548535093907 0.00382647991872" mass="0.688640085391" diaginertia="0.000982883608203 0.000940608735819 0.000355390750902" />
+                  <joint name="r_arm_3" pos="0 0 0" axis="0 0 1" range="-2.304 2.304" actuatorfrcrange="-36 36" class="4310-P2-36H_arm-3" />
+                  <body name="r_arm_l4" pos="0.0115 0 -0.1442">
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86667 0.9098 1 1" mesh="r_arm_l4_simplified" />
+                    <geom type="cylinder" pos="-0.01 0 -0.087" euler="0 0 0" size="0.039 0.024" rgba="0.86667 0.9098 1 0" />
+                    <inertial pos="-0.0106140821614 -0.00377997558621 -0.073870560771" quat="0.7008656969 0.123099838909 -0.0105509031482 0.702511482477" mass="0.60094584742" diaginertia="0.00047664096562 0.00041953147752 0.000341762045566" />
+                    <joint name="r_arm_4" pos="0 0 0" axis="0 1 0" range="-2.356 0.175" actuatorfrcrange="-36 36" class="4310-P2-36H_arm-4" />
+                    <body name="r_arm_l5" pos="-0.0115 0.0058709 -0.1068" quat="1 0 0 0">
+                      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.81569 1 0.81176 1" mesh="r_arm_l5_simplified" />
+                      <geom type="cylinder" pos="0 -0.0058709 -0.038" euler="0 0 0" size="0.035 0.0175" rgba="0.81569 1 0.81176 0" />
+                      <inertial pos="0.00028084521911 -0.00536202852345 -0.0455658601583" quat="0.705658110327 -0.00941869795203 -0.0074109380847 0.708451125664" mass="0.285305441239" diaginertia="0.000338365132347 0.000263751110538 0.000164762393847" />
+                      <joint name="r_arm_5" pos="0 0 0" axis="0 0 1" range="-2.269 2.269" actuatorfrcrange="-36 36" class="4310-P2-36H_arm-5" />
+                      <body name="r_arm_l51" pos="0 0.0144 -0.0667" quat="1 0 0 0">
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86667 0.9098 1 1" mesh="r_arm_l51_simplified" />
+                        <inertial pos="-0.000190387775211 -0.00386522769849 5.55111512313e-17" quat="0.503271451784 0.503271451784 0.496707001983 0.496707001983" mass="0.00464101579135" diaginertia="6.84801327786e-07 4.69147846156e-07 2.29348825646e-07" />
+                        <joint name="r_arm_51" pos="0 0 0" axis="0 1 0" range="-0.785 0.785" actuatorfrcrange="-36 36" />
+                        <body name="r_arm_l52" pos="-0.015 0.0021291 0" quat="1 0 0 0">
+                          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86667 0.9098 1 1" mesh="r_arm_l52_simplified" />
+                          <inertial pos="4.4408920985e-16 0.00130652519397 -0.0274997497207" quat="0.706796976099 0.0209292755929 -0.0209292755929 0.706796976099" mass="0.00741026715279" diaginertia="3.65851585994e-06 3.61466181927e-06 7.79256132025e-08" />
+                          <joint name="r_arm_52" pos="0 0 0" axis="0 1 0" range="-0.785 0.785" actuatorfrcrange="-36 36" />
+                        </body>
+                      </body>
+                      <body name="r_arm_l6" pos="0 -0.0001 -0.1217">
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86667 0.9098 1 1" mesh="r_arm_l6_simplified" />
+                        <geom type="cylinder" pos="0 -0.0058709 0" euler="0 1.57 0" size="0.023 0.0225" rgba="0.86667 0.9098 1 0" />
+                        <inertial pos="-0.00144431055471 -0.0062625676384 -0.000214242842395" quat="0.700146779561 0.712896362318 0.0185042756896 -0.0350835494922" mass="0.053655216969" diaginertia="2.02698085132e-05 1.89522898023e-05 1.52561230849e-05" />
+                        <joint name="r_arm_6" pos="0 0 0" axis="0 1 0" range="-0.785 0.785" actuatorfrcrange="-36 36" class="2806-P2-36_arm-6" />
+                        <body name="r_arm_l7">
+                          <!-- 右腕 Gemini 305：真机 640x480, H94°/V68° (fx≈298.4, fy≈355.8) -->
+                          <camera name="right_wrist" pos="0.009000 0.000000 0.005000" quat="1 0 0 0" focal="0.466258 0.741281" sensorsize="1 1"  resolution="640 480" />
+                          <inertial pos="0.00539409 0.0105781 -0.0848994" quat="0.813188 -0.272891 0.213379 0.46768" mass="0.562787" diaginertia="0.0020428 0.00202259 0.000300168" />
+                          <joint name="r_arm_7" pos="0 0 0" axis="1 0 0" range="-1.047 1.047" actuatorfrcrange="-36 36" class="2806-P2-36_arm-7" />
+                          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="r_arm_l7_simplified" />
+                          <geom size="0.039947 0.051888" pos="0.0541766 0.000704712 -0.127689" quat="0.594651 -0.352542 -0.348932 0.632733" type="cylinder" rgba="1 1 1 0" />
+                          <geom size="0.0329358 0.052071" pos="-0.000875399 0.000309896 -0.0363199" quat="0.00570981 0.02481 -0.00730129 -0.999649" type="cylinder" rgba="1 1 1 0" />
+                          <geom size="0.0376648 0.0375996 0.026115" pos="-0.0104051 0.000125671 -0.117893" quat="0.527244 -0.467326 -0.484951 0.518115" type="box" rgba="1 1 1 0" />
+                          <geom pos="0.076778 -0.00899542 -0.139912" quat="0.206731 -0.67621 -0.676213 0.206732" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="gemini305_l1_simplified" />
+                          <body name="r_fg_l0" pos="-0.0245 0.025 -0.11331">
+                            <inertial pos="0.0119532 0.00188009 -0.0455402" quat="0.953545 0.0127798 -0.00630316 -0.300915" mass="0.0762846" diaginertia="2.99925e-05 2.85433e-05 6.63569e-06" />
+                            <joint name="r_fg_0" pos="0 0 0" axis="1 0 0" range="-0.1299 0.9076" actuatorfrcrange="-12 12" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="r_fg_l0_simplified" />
+                            <geom size="0.0320638 0.0226496 0.0194639" pos="0.020115 0.0145678 -0.0694646" quat="-0.379815 0.433127 0.559026 0.596349" type="box" rgba="1 1 1 0" />
+                            <geom size="0.0308618 0.0110404 0.0090547" pos="0.0238466 0.00121109 -0.127471" quat="-0.460387 0.531117 -0.538475 -0.464761" type="box" rgba="1 1 1 0" />
+                          </body>
+                          <body name="r_fg_l1" pos="-0.0245 -0.025 -0.11331">
+                            <inertial pos="0.0113557 -0.00121336 -0.0417627" quat="0.967624 -0.0120592 -0.00709364 0.252009" mass="0.0834159" diaginertia="3.07723e-05 2.8775e-05 7.32267e-06" />
+                            <joint name="r_fg_1" pos="0 0 0" axis="1 0 0" range="-0.9076 0.1299" actuatorfrcrange="-12 12" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="r_fg_l1_simplified" />
+                            <geom size="0.0308513 0.0110258 0.00905525" pos="0.0238768 -0.00121233 -0.127477" quat="0.464397 0.538056 -0.531493 0.46081" type="box" rgba="1 1 1 0" />
+                            <geom size="0.0320617 0.0226488 0.0194651" pos="0.0201182 -0.0145672 -0.0694645" quat="-0.379879 -0.433243 0.558961 -0.596284" type="box" rgba="1 1 1 0" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="torso_l31" pos="0.021 0.0295 0.058">
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.75294 0.75294 0.75294 1" mesh="torso_l31_simplified" />
+              <inertial pos="0.00901727193159 -0.0113148385589 -0.00245414732341" quat="0.635126871205 0.770608981415 0.0426654310337 0.0309081903439" mass="0.0224588514827" diaginertia="2.48547406432e-06 2.22537122735e-06 1.64591951459e-06" />
+              <joint name="torso_31" pos="0 0 0" axis="1 0 0" range="-0.244 0.506" actuatorfrcrange="-75 75" class="4315-P2-36_torso-2" />
+              <body name="torso_l32" pos="0.01575 -0.018531 -0.0041945" quat="0.999518 0.0310575 0 0">
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.65098 0.61961 0.58824 1" mesh="torso_l32_simplified" />
+                <inertial pos="-0.00156122434038 -6.13617809331e-05 -0.0324636116164" quat="0.939774109316 -0.00899045192426 0.0193141068138 -0.341131588265" mass="0.0203787627746" diaginertia="1.03318041019e-05 1.03316842892e-05 3.91282274187e-07" />
+                <joint name="torso_32" type="ball" pos="0 0 0" limited="false" class="fake_joint_param" />
+              </body>
+            </body>
+            <body name="torso_l33" pos="0.021 -0.0295 0.058">
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.75294 0.75294 0.75294 1" mesh="torso_l33_simplified" />
+              <inertial pos="0.00901727181285 0.0112687783236 -0.0026576380835" quat="0.789579639828 0.611382316421 -0.0484361897048 -0.0207265786953" mass="0.0224588523951" diaginertia="2.485474071e-06 2.22537123587e-06 1.64591952488e-06" />
+              <joint name="torso_33" pos="0 0 0" axis="1 0 0" range="-0.244 0.506" actuatorfrcrange="-75 75" class="4315-P2-36_torso-3" />
+              <body name="torso_l34" pos="0.01575 0.018531 -0.0041945" quat="0.999518 -0.0310575 0 0">
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.65098 0.61961 0.58824 1" mesh="torso_l34_simplified" />
+                <inertial pos="-0.00156122956648 -6.13146989623e-05 -0.0324636210578" quat="0.940264871192 -0.00896143050241 0.019327511797 -0.339776561953" mass="0.020378744839" diaginertia="1.03318017937e-05 1.03316814757e-05 3.91284481514e-07" />
+                <joint name="torso_34" type="ball" pos="0 0 0" limited="false" class="fake_joint_param" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <!-- ===== 桌面碰撞体（会议第 3 条）：参数取自 EHR22/EHR21G station.urdf 的 play_table ===== -->
+    <!-- 实测: 长1.2 宽0.6 厚0.025, 顶面0.74, 桌沿距K点0.52, 左右偏移0.53(假设+y); 白色 -->
+    <body name="table" pos="0 0 0">
+      <geom name="table_top" type="box" pos="0.82 0.07 0.7275" size="0.30 0.60 0.0125"
+            contype="1" conaffinity="15" condim="3" friction="0.9 0.2 0.2"
+            rgba="1 1 1 1" />
+    </body>
+
+    <!-- ===== 任务场景：方块 + 篮子（参数对应 enpire task_setup.py）===== -->
+    <!-- 篮子：外沿 0.20x0.20x0.08，壁厚 0.01，开口朝上，置于桌面中心 -->
+    <body name="basket" pos="0.5750 -0.0500 0.7800">
+      <geom name="basket_bottom" type="box" size="0.10 0.10 0.005" pos="0 0 -0.035"
+            rgba="0.85 0.85 0.90 1" contype="1" conaffinity="15" friction="0.8 0.2 0.2"/>
+      <geom name="basket_wall_px" type="box" size="0.005 0.10 0.04" pos="0.095 0 0"
+            rgba="0.85 0.85 0.90 1" contype="1" conaffinity="15"/>
+      <geom name="basket_wall_nx" type="box" size="0.005 0.10 0.04" pos="-0.095 0 0"
+            rgba="0.85 0.85 0.90 1" contype="1" conaffinity="15"/>
+      <geom name="basket_wall_py" type="box" size="0.095 0.005 0.04" pos="0 0.095 0"
+            rgba="0.85 0.85 0.90 1" contype="1" conaffinity="15"/>
+      <geom name="basket_wall_ny" type="box" size="0.095 0.005 0.04" pos="0 -0.095 0"
+            rgba="0.85 0.85 0.90 1" contype="1" conaffinity="15"/>
+    </body>
+    <!-- 方块：5 cm 立方体，自由关节，可被抓取 -->
+    <body name="cube" pos="0.5250 -0.2800 0.7740">
+      <freejoint name="cube_free"/>
+      <geom name="cube_geom" type="box" size="0.0250 0.0250 0.0250"
+            rgba="0.95 0.80 0.10 1" contype="1" conaffinity="15" friction="0.9 0.2 0.2" mass="0.05"/>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+  <!-- Finger joint limits bound closure; coarse sibling collision boxes overlap
+       before the visual tips meet. Keep finger/object contacts enabled. -->
+  <contact>
+    <exclude body1="l_fg_l0" body2="l_fg_l1" />
+    <exclude body1="r_fg_l0" body2="r_fg_l1" />
+  </contact>
+  <equality>
+    <connect name="left-wrist" body1="l_arm_l52" body2="l_arm_l6" anchor="0.001 0.0015 -0.055" />
+    <connect name="right-wrist" body1="r_arm_l52" body2="r_arm_l6" anchor="0.001 -0.0015 -0.055" />
+    <connect name="waist-1" body1="torso_l32" body2="torso_l1" anchor="-0.003 0 -0.065" />
+    <connect name="waist-2" body1="torso_l34" body2="torso_l1" anchor="-0.003 0 -0.065" />
+    <!-- One motor per side: fg_1 is the passive mirror of driven fg_0. -->
+    <joint name="left-gripper-mimic" joint1="l_fg_1" joint2="l_fg_0" polycoef="0 -1 0 0 0" solref="0.005 1" />
+    <joint name="right-gripper-mimic" joint1="r_fg_1" joint2="r_fg_0" polycoef="0 -1 0 0 0" solref="0.005 1" />
+  </equality>
+  <actuator>
+    <motor name="torso_1" joint="torso_1" gear="47.88" ctrllimited="true" ctrlrange="-1.5664158 1.5664158" />
+    <motor name="torso_31" joint="torso_31" gear="36" ctrllimited="true" ctrlrange="-2.083333 2.083333" />
+    <motor name="torso_33" joint="torso_33" gear="36" ctrllimited="true" ctrlrange="-2.083333 2.083333" />
+    <motor name="neck_1" joint="neck_1" gear="36" ctrllimited="true" ctrlrange="-0.333333 0.333333" />
+    <motor name="neck_2" joint="neck_2" gear="36" ctrllimited="true" ctrlrange="-0.333333 0.333333" />
+    <motor name="l_arm_1" joint="l_arm_1" gear="30.25" ctrllimited="true" ctrlrange="-2.314050 2.314050" />
+    <motor name="l_arm_2" joint="l_arm_2" gear="36" ctrllimited="true" ctrlrange="-1 1" />
+    <motor name="l_arm_3" joint="l_arm_3" gear="36" ctrllimited="true" ctrlrange="-1 1" />
+    <motor name="l_arm_4" joint="l_arm_4" gear="36" ctrllimited="true" ctrlrange="-1 1" />
+    <motor name="l_arm_5" joint="l_arm_5" gear="36" ctrllimited="true" ctrlrange="-1 1" />
+    <motor name="l_arm_51" joint="l_arm_51" gear="36" ctrllimited="true" ctrlrange="-0.333333 0.333333" />
+    <motor name="l_arm_7" joint="l_arm_7" gear="36" ctrllimited="true" ctrlrange="-0.333333 0.333333" />
+    <motor name="r_arm_1" joint="r_arm_1" gear="30.25" ctrllimited="true" ctrlrange="-2.314050 2.314050" />
+    <motor name="r_arm_2" joint="r_arm_2" gear="36" ctrllimited="true" ctrlrange="-1 1" />
+    <motor name="r_arm_3" joint="r_arm_3" gear="36" ctrllimited="true" ctrlrange="-1 1" />
+    <motor name="r_arm_4" joint="r_arm_4" gear="36" ctrllimited="true" ctrlrange="-1 1" />
+    <motor name="r_arm_5" joint="r_arm_5" gear="36" ctrllimited="true" ctrlrange="-1 1" />
+    <motor name="r_arm_51" joint="r_arm_51" gear="36" ctrllimited="true" ctrlrange="-0.333333 0.333333" />
+    <motor name="r_arm_7" joint="r_arm_7" gear="36" ctrllimited="true" ctrlrange="-0.333333 0.333333" />
+    <motor name="l_fg_0" joint="l_fg_0" gear="1" ctrllimited="true" ctrlrange="-12 12" />
+    <motor name="r_fg_0" joint="r_fg_0" gear="1" ctrllimited="true" ctrlrange="-12 12" />
+  </actuator>
+  <sensor>
+    <jointpos name="torso_1_p" joint="torso_1" noise="5e-3" />
+    <jointpos name="torso_2_p" joint="torso_2" noise="5e-3" />
+    <jointpos name="torso_3_p" joint="torso_3" noise="5e-3" />
+    <jointpos name="torso_31_p" joint="torso_31" noise="5e-3" />
+    <jointpos name="torso_33_p" joint="torso_33" noise="5e-3" />
+    <jointpos name="neck_1_p" joint="neck_1" noise="5e-3" />
+    <jointpos name="neck_2_p" joint="neck_2" noise="5e-3" />
+    <jointpos name="l_arm_1_p" joint="l_arm_1" noise="5e-3" />
+    <jointpos name="l_arm_2_p" joint="l_arm_2" noise="5e-3" />
+    <jointpos name="l_arm_3_p" joint="l_arm_3" noise="5e-3" />
+    <jointpos name="l_arm_4_p" joint="l_arm_4" noise="5e-3" />
+    <jointpos name="l_arm_5_p" joint="l_arm_5" noise="5e-3" />
+    <jointpos name="l_arm_51_p" joint="l_arm_51" noise="5e-3" />
+    <jointpos name="l_arm_6_p" joint="l_arm_6" noise="5e-3" />
+    <jointpos name="l_arm_7_p" joint="l_arm_7" noise="5e-3" />
+    <jointpos name="r_arm_1_p" joint="r_arm_1" noise="5e-3" />
+    <jointpos name="r_arm_2_p" joint="r_arm_2" noise="5e-3" />
+    <jointpos name="r_arm_3_p" joint="r_arm_3" noise="5e-3" />
+    <jointpos name="r_arm_4_p" joint="r_arm_4" noise="5e-3" />
+    <jointpos name="r_arm_5_p" joint="r_arm_5" noise="5e-3" />
+    <jointpos name="r_arm_51_p" joint="r_arm_51" noise="5e-3" />
+    <jointpos name="r_arm_6_p" joint="r_arm_6" noise="5e-3" />
+    <jointpos name="r_arm_7_p" joint="r_arm_7" noise="5e-3" />
+    <jointvel name="torso_1_v" joint="torso_1" noise="2e-2" />
+    <jointvel name="torso_2_v" joint="torso_2" noise="2e-2" />
+    <jointvel name="torso_3_v" joint="torso_3" noise="2e-2" />
+    <jointvel name="torso_31_v" joint="torso_31" noise="2e-2" />
+    <jointvel name="torso_33_v" joint="torso_33" noise="2e-2" />
+    <jointvel name="neck_1_v" joint="neck_1" noise="2e-2" />
+    <jointvel name="neck_2_v" joint="neck_2" noise="2e-2" />
+    <jointvel name="l_arm_1_v" joint="l_arm_1" noise="2e-2" />
+    <jointvel name="l_arm_2_v" joint="l_arm_2" noise="2e-2" />
+    <jointvel name="l_arm_3_v" joint="l_arm_3" noise="2e-2" />
+    <jointvel name="l_arm_4_v" joint="l_arm_4" noise="2e-2" />
+    <jointvel name="l_arm_5_v" joint="l_arm_5" noise="2e-2" />
+    <jointvel name="l_arm_51_v" joint="l_arm_51" noise="2e-2" />
+    <jointvel name="l_arm_6_v" joint="l_arm_6" noise="2e-2" />
+    <jointvel name="l_arm_7_v" joint="l_arm_7" noise="2e-2" />
+    <jointvel name="r_arm_1_v" joint="r_arm_1" noise="2e-2" />
+    <jointvel name="r_arm_2_v" joint="r_arm_2" noise="2e-2" />
+    <jointvel name="r_arm_3_v" joint="r_arm_3" noise="2e-2" />
+    <jointvel name="r_arm_4_v" joint="r_arm_4" noise="2e-2" />
+    <jointvel name="r_arm_5_v" joint="r_arm_5" noise="2e-2" />
+    <jointvel name="r_arm_51_v" joint="r_arm_51" noise="2e-2" />
+    <jointvel name="r_arm_6_v" joint="r_arm_6" noise="2e-2" />
+    <jointvel name="r_arm_7_v" joint="r_arm_7" noise="2e-2" />
+    <actuatorfrc name="torso_1_t" actuator="torso_1" noise="0.5" />
+    <actuatorfrc name="torso_31_t" actuator="torso_31" noise="0.5" />
+    <actuatorfrc name="torso_33_t" actuator="torso_33" noise="0.5" />
+    <actuatorfrc name="neck_1_t" actuator="neck_1" noise="0.2" />
+    <actuatorfrc name="neck_2_t" actuator="neck_2" noise="0.2" />
+    <actuatorfrc name="l_arm_1_t" actuator="l_arm_1" noise="0.2" />
+    <actuatorfrc name="l_arm_2_t" actuator="l_arm_2" noise="0.2" />
+    <actuatorfrc name="l_arm_3_t" actuator="l_arm_3" noise="0.2" />
+    <actuatorfrc name="l_arm_4_t" actuator="l_arm_4" noise="0.2" />
+    <actuatorfrc name="l_arm_5_t" actuator="l_arm_5" noise="0.2" />
+    <actuatorfrc name="l_arm_51_t" actuator="l_arm_51" noise="0.2" />
+    <actuatorfrc name="l_arm_7_t" actuator="l_arm_7" noise="0.2" />
+    <actuatorfrc name="r_arm_1_t" actuator="r_arm_1" noise="0.2" />
+    <actuatorfrc name="r_arm_2_t" actuator="r_arm_2" noise="0.2" />
+    <actuatorfrc name="r_arm_3_t" actuator="r_arm_3" noise="0.2" />
+    <actuatorfrc name="r_arm_4_t" actuator="r_arm_4" noise="0.2" />
+    <actuatorfrc name="r_arm_5_t" actuator="r_arm_5" noise="0.2" />
+    <actuatorfrc name="r_arm_51_t" actuator="r_arm_51" noise="0.2" />
+    <actuatorfrc name="r_arm_7_t" actuator="r_arm_7" noise="0.2" />
+    <framequat name="orientation" objtype="site" noise="0.0002" objname="imu_1" />
+    <framepos name="position" objtype="site" noise="0.0002" objname="imu_1" />
+    <gyro name="angular-velocity" site="imu_1" noise="0.001" cutoff="34.9" />
+    <velocimeter name="linear-velocity" site="imu_1" noise="0.0001" cutoff="30" />
+    <accelerometer name="linear-acceleration" site="imu_1" noise="0.03" cutoff="157" />
+    <jointpos name="l_fg_0_p" joint="l_fg_0" />
+    <jointvel name="l_fg_0_v" joint="l_fg_0" />
+    <jointpos name="l_fg_1_p" joint="l_fg_1" />
+    <jointvel name="l_fg_1_v" joint="l_fg_1" />
+    <actuatorfrc name="l_fg_0_t" actuator="l_fg_0" />
+    <jointpos name="r_fg_0_p" joint="r_fg_0" />
+    <jointvel name="r_fg_0_v" joint="r_fg_0" />
+    <jointpos name="r_fg_1_p" joint="r_fg_1" />
+    <jointvel name="r_fg_1_v" joint="r_fg_1" />
+    <actuatorfrc name="r_fg_0_t" actuator="r_fg_0" />
+  </sensor>
+</mujoco>

@@ -1,0 +1,16 @@
+{
+  "agentName": "神来一手·现场版",
+  "agentDesc": "电脑识别手势，DexH13 实时互动，在眼镜上回看本轮手势。",
+  "entryPagePath": "pages/index/index",
+  "pages": [
+    "pages/index/index"
+  ],
+  "permissions": [
+    "INTERNET"
+  ],
+  "window": {
+    "navigationBarTitleText": "神来一手·现场版",
+    "navigationStyle": "custom"
+  },
+  "engine": ">=0.20.0"
+}

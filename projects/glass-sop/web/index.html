@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlassSOP 控制台</title>
+<style>
+:root{
+  --bg:#0b0d11; --panel:#141820; --panel2:#1a1f29; --line:#262c38;
+  --fg:#e9ecf1; --dim:#8d97a8; --acc:#3ddc97; --warn:#ffb454; --err:#ff6b6b; --info:#5aa9ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.top{display:flex;align-items:center;gap:14px;padding:12px 18px;
+  border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{font-size:17px;font-weight:700;letter-spacing:.3px}
+.brand span{color:var(--acc)}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);
+  color:var(--dim);background:var(--panel2)}
+.pill.on{color:var(--acc);border-color:rgba(61,220,151,.45)}
+.pill.off{color:var(--err);border-color:rgba(255,107,107,.4)}
+.spacer{flex:1}
+button{background:var(--panel2);color:var(--fg);border:1px solid var(--line);
+  border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--dim)}
+button.primary{background:var(--acc);color:#06210f;border-color:var(--acc);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+.grid{display:grid;grid-template-columns:1.05fr 1.35fr;gap:14px;padding:14px 18px 28px}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card>h2{margin:0;padding:11px 14px;font-size:13px;font-weight:600;color:var(--dim);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;
+  text-transform:uppercase;letter-spacing:.6px}
+.card>h2 em{font-style:normal;color:var(--fg);font-size:12px;text-transform:none;
+  letter-spacing:0;margin-left:auto}
+.body{padding:14px}
+.shot{width:100%;display:block;border-radius:8px;background:#000;aspect-ratio:16/9;
+  object-fit:contain}
+.shotcap{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:12px;color:var(--dim)}
+.shotcap b{color:var(--fg);font-weight:600}
+.thumbs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.thumbs img{height:54px;border-radius:5px;border:1px solid var(--line);cursor:pointer;
+  flex:0 0 auto;opacity:.55}
+.thumbs img.cur{opacity:1;border-color:var(--acc)}
+.thumbs img:hover{opacity:.9}
+
+.steps{display:flex;flex-direction:column;gap:8px;max-height:460px;overflow-y:auto}
+.step{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.step-head{display:flex;align-items:center;gap:9px}
+.num{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--acc);
+  color:#06210f;font-weight:700;font-size:12px;display:flex;align-items:center;
+  justify-content:center}
+.step-title{font-weight:600;font-size:14px}
+.conf{margin-left:auto;font-size:11px;color:var(--dim)}
+.conf.low{color:var(--err)}
+.kv{display:flex;gap:8px;margin-top:6px;font-size:13px}
+.kv .k{flex:0 0 52px;color:var(--dim);font-size:12px}
+.warn{color:var(--warn);font-size:12px;margin-top:6px}
+.empty{color:var(--dim);font-size:13px;padding:18px 0;text-align:center}
+
+.simwrap{position:relative}
+.playbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08)}
+.playbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.overlay{position:absolute;top:10px;left:10px;font-size:12px;padding:4px 9px;border-radius:6px;
+  background:rgba(0,0,0,.62);color:var(--fg)}
+.overlay.rec{color:var(--err)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.stat .v{font-size:19px;font-weight:700;line-height:1.2}
+.stat .l{font-size:11px;color:var(--dim);margin-top:2px}
+
+.log{font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim);
+  max-height:150px;overflow-y:auto;white-space:pre-wrap}
+.log b{color:var(--fg);font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">Glass<span>SOP</span></div>
+  <span class="pill" id="pSess">会话 —</span>
+  <span class="pill" id="pGlass">眼镜 未连接</span>
+  <span class="pill" id="pCal">标定 —</span>
+  <div class="spacer"></div>
+  <button id="btnPlay" disabled>仿真回放</button>
+  <button id="btnReset">重置</button>
+  <button class="primary" id="btnExport">导出 SOP</button>
+</div>
+
+<div class="grid">
+  <!-- 左：眼镜视角 -->
+  <div class="card">
+    <h2>眼镜第一视角 <em id="kfInfo">等待关键帧</em></h2>
+    <div class="body">
+      <img class="shot" id="shot" alt="关键帧">
+      <div class="shotcap">
+        <b id="shotTitle">—</b>
+        <span id="shotTags"></span>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+
+      <div class="stats">
+        <div class="stat"><div class="v" id="sSteps">0</div><div class="l">步骤</div></div>
+        <div class="stat"><div class="v" id="sKeys">0</div><div class="l">关键帧</div></div>
+        <div class="stat"><div class="v" id="sTraj">0</div><div class="l">轨迹点</div></div>
+        <div class="stat"><div class="v" id="sDur">0s</div><div class="l">操作时长</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右：仿真 + 步骤 -->
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="card">
+      <h2>机器人复现 <em id="simState">待命</em></h2>
+      <div class="body">
+        <div class="simwrap">
+          <img class="shot" id="sim" alt="仿真">
+          <div class="overlay" id="simOv">MuJoCo · Piper</div>
+          <div class="playbar"><i id="playbar"></i></div>
+        </div>
+        <div class="log" id="log" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>自动生成的操作步骤 <em id="stepInfo"></em></h2>
+      <div class="body">
+        <div class="steps" id="steps">
+          <div class="empty">还没有步骤。戴上眼镜开始做一遍，这里会实时生成。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let ws = null, curSeq = -1, keyframes = [], steps = [], simStats = null;
+
+function log(html){
+  const el = $('log');
+  const t = new Date().toTimeString().slice(0,8);
+  el.innerHTML = `<b>${t}</b> ${html}\n` + el.innerHTML;
+  if (el.children.length > 60) el.lastChild.remove();
+}
+
+function pill(el, text, cls){
+  el.textContent = text;
+  el.className = 'pill' + (cls ? ' ' + cls : '');
+}
+
+// ------------------------------------------------------------ 渲染
+function renderSteps(){
+  const box = $('steps');
+  if (!steps.length){
+    box.innerHTML = '<div class="empty">还没有步骤。戴上眼镜开始做一遍，这里会实时生成。</div>';
+    $('stepInfo').textContent = '';
+    return;
+  }
+  $('stepInfo').textContent = `${steps.length} 步`;
+  box.innerHTML = steps.map(s => {
+    const low = s.confidence < 0.5;
+    const tools = (s.tools||[]).length ? `<div class="kv"><span class="k">工具</span><span>${esc(s.tools.join('、'))}</span></div>` : '';
+    const check = s.check
+      ? `<div class="kv"><span class="k">检查点</span><span>${esc(s.check)}</span></div>`
+      : `<div class="kv"><span class="k">检查点</span><span style="color:var(--warn)">未自动识别</span></div>`;
+    const detail = s.detail ? `<div class="kv"><span class="k">操作</span><span>${esc(s.detail)}</span></div>` : '';
+    const warn = (s.warnings||[]).map(w=>`<div class="warn">⚠ ${esc(w)}</div>`).join('');
+    return `<div class="step">
+      <div class="step-head">
+        <span class="num">${s.index}</span>
+        <span class="step-title">${esc(s.title)}</span>
+        <span class="conf${low?' low':''}">${(s.confidence||0).toFixed(2)} · ${Math.round(s.duration_s||0)}s</span>
+      </div>${detail}${tools}${check}${warn}
+    </div>`;
+  }).join('');
+}
+
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+function renderThumbs(){
+  const box = $('thumbs');
+  box.innerHTML = keyframes.map(k =>
+    `<img src="/api/frame/${k.seq}/vis" data-seq="${k.seq}" class="${k.seq===curSeq?'cur':''}" alt="kf${k.seq}">`
+  ).join('');
+  box.querySelectorAll('img').forEach(img => {
+    img.onclick = () => showKey(+img.dataset.seq);
+  });
+  box.scrollLeft = box.scrollWidth;
+}
+
+function showKey(seq){
+  const k = keyframes.find(x => x.seq === seq);
+  if (!k) return;
+  curSeq = seq;
+  $('shot').src = `/api/frame/${seq}/vis`;
+  const j = k.judgement || {};
+  $('shotTitle').textContent = j.step_title || '（未识别步骤）';
+  const tagIds = Object.keys(k.tags || {});
+  $('shotTags').textContent = tagIds.length
+    ? 'tag: ' + tagIds.map(id => `#${id}`).join(' ') + ` · ${k.trigger}`
+    : `无 tag · ${k.trigger}`;
+  $('kfInfo').textContent = `关键帧 #${seq} · ${k.t.toFixed(1)}s`;
+  document.querySelectorAll('#thumbs img').forEach(i =>
+    i.classList.toggle('cur', +i.dataset.seq === seq));
+}
+
+function setStats(){
+  $('sSteps').textContent = steps.length;
+  $('sKeys').textContent = keyframes.length;
+  $('sTraj').textContent = (window._trajLen || 0);
+  const dur = steps.reduce((a,s)=>a+(s.duration_s||0),0);
+  $('sDur').textContent = Math.round(dur) + 's';
+}
+
+// ------------------------------------------------------------ WebSocket
+function connect(){
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${proto}://${location.host}/ws/dashboard`);
+
+  ws.onopen = () => log('看板已连接');
+  ws.onclose = () => { log('<span style="color:var(--err)">看板断开，2s 后重连</span>'); setTimeout(connect, 2000); };
+
+  ws.onmessage = (ev) => {
+    let m; try { m = JSON.parse(ev.data); } catch(e){ return; }
+    switch(m.type){
+      case 'snapshot': {
+        $('pSess').textContent = '会话 ' + m.id;
+        keyframes = m.keyframes || [];
+        steps = m.steps || [];
+        window._trajLen = (m.trajectory||[]).length;
+        if (keyframes.length) showKey(keyframes[keyframes.length-1].seq);
+        renderThumbs(); renderSteps(); setStats();
+        $('btnPlay').disabled = window._trajLen < 2;
+        break;
+      }
+      case 'keyframe': {
+        keyframes.push({seq:m.seq, t:m.t, trigger:m.trigger, judgement:m.judgement, tags:m.tags});
+        steps = m.steps || steps;
+        window._trajLen = m.traj_len || 0;
+        showKey(m.seq); renderThumbs(); renderSteps(); setStats();
+        $('btnPlay').disabled = window._trajLen < 2;
+        const ids = Object.keys(m.tags||{});
+        log(`关键帧 #${m.seq} · ${m.trigger} · tag ${ids.length?ids.join(','):'无'} · 轨迹 ${m.traj_len}`);
+        break;
+      }
+      case 'judgement': {
+        const k = keyframes.find(x=>x.seq===m.seq);
+        if (k) k.judgement = m.judgement;
+        steps = m.steps || steps;
+        if (m.seq === curSeq) showKey(m.seq);
+        renderSteps(); setStats();
+        if (m.judgement && m.judgement.step_title)
+          log(`判定 #${m.seq} → <b>${esc(m.judgement.step_title)}</b> (${(m.judgement.confidence||0).toFixed(2)})`);
+        break;
+      }
+      case 'sim': {
+        $('sim').src = 'data:image/jpeg;base64,' + m.jpeg;
+        break;
+      }
+      case 'playback': {
+        const ov = $('simOv');
+        if (m.state === 'solving'){ $('simState').textContent='求解 IK…'; ov.textContent='IK 求解中'; }
+        else if (m.state === 'playing'){
+          $('simState').textContent='复现中';
+          ov.textContent='机器人复现中';
+          ov.className='overlay rec';
+          if (m.n){ $('playbar').style.width = ((m.i||0)/m.n*100)+'%'; }
+          if (m.stats) simStats = m.stats;
+        } else if (m.state === 'done'){
+          $('simState').textContent='完成';
+          ov.textContent='复现完成'; ov.className='overlay';
+          $('playbar').style.width='100%';
+          if (m.stats) log(`回放完成 · IK 失败 ${m.stats.ik_fail}/${m.stats.n} · 平均误差 ${(m.stats.ee_err_mean*1000).toFixed(1)}mm`);
+        } else if (m.state === 'failed'){
+          $('simState').textContent='失败';
+          ov.textContent='IK 失败'; ov.className='overlay rec';
+          log('<span style="color:var(--err)">回放失败：' + JSON.stringify(m.stats) + '</span>');
+        }
+        break;
+      }
+      case 'glasses': {
+        const on = m.state === 'connected';
+        pill($('pGlass'), on ? '眼镜 已连接' : '眼镜 未连接', on ? 'on' : 'off');
+        log(on ? '眼镜已连接' : '<span style="color:var(--warn)">眼镜已断开</span>');
+        break;
+      }
+      case 'ended': {
+        steps = m.steps || steps; renderSteps(); setStats();
+        log('<b>记录结束</b> · 可导出 SOP');
+        break;
+      }
+      case 'reset': {
+        keyframes=[]; steps=[]; curSeq=-1; window._trajLen=0;
+        $('shot').removeAttribute('src'); $('shotTitle').textContent='—';
+        $('shotTags').textContent=''; $('kfInfo').textContent='等待关键帧';
+        renderThumbs(); renderSteps(); setStats();
+        $('btnPlay').disabled=true; $('playbar').style.width='0';
+        $('pSess').textContent='会话 '+m.session;
+        log('已重置');
+        break;
+      }
+    }
+  };
+}
+
+// ------------------------------------------------------------ 操作
+$('btnPlay').onclick = async () => {
+  $('btnPlay').disabled = true;
+  const r = await fetch('/api/playback', {method:'POST'}).then(r=>r.json());
+  if (!r.ok){ log('<span style="color:var(--warn)">回放失败：'+r.reason+'</span>'); }
+  setTimeout(()=>{ $('btnPlay').disabled = window._trajLen < 2; }, 1500);
+};
+
+$('btnReset').onclick = async () => {
+  if (!confirm('重置当前会话？已保存的磁盘数据不会删除。')) return;
+  await fetch('/api/reset', {method:'POST'});
+};
+
+$('btnExport').onclick = () => { window.open('/api/export/html', '_blank'); };
+
+// 初始状态
+(async () => {
+  try {
+    const h = await fetch('/api/health').then(r=>r.json());
+    pill($('pCal'), h.tracker_calibrated ? '标定 已标定' : '标定 未标定（假设内参）',
+         h.tracker_calibrated ? 'on' : 'off');
+    log(`求解器 ${h.solver} · 标定 ${h.tracker_calibrated?'是':'否'}`);
+  } catch(e){ log('健康检查失败'); }
+  $('sim').src = '/api/sim.jpg';
+  connect();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "agentName": "叠影双臂",
+  "agentDesc": "完成一次操作，查看机器人回放。",
+  "entryPagePath": "pages/index/index",
+  "pages": [
+    "pages/index/index"
+  ],
+  "permissions": [
+    "CAMERA",
+    "INTERNET"
+  ],
+  "window": {
+    "navigationBarTitleText": "叠影双臂",
+    "navigationStyle": "custom"
+  }
+}

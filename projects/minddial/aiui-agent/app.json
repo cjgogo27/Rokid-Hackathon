@@ -1,0 +1,12 @@
+{
+  "engine": ">=0.22.0",
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "静默呼救"
+  },
+  "permissions": [
+    "INTERNET"
+  ]
+}

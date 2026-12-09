@@ -1,0 +1,16 @@
+{
+  "agentName": "随手成册",
+  "agentDesc": "自动观察并生成图文 SOP，回看历史手册，用眼镜与 DexH13 灵巧手猜拳，或让它跟随眼前的手指动作。",
+  "entryPagePath": "pages/index/index",
+  "pages": [
+    "pages/index/index",
+    "pages/rps/index"
+  ],
+  "permissions": [
+    "CAMERA",
+    "INTERNET"
+  ],
+  "window": {
+    "navigationBarTitleText": "随手成册"
+  }
+}

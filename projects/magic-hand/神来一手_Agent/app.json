@@ -1,0 +1,18 @@
+{
+  "agentName": "神来一手",
+  "agentDesc": "系统 AR 录屏持续进行。用控制电脑摄像头采集现场演示，生成操作手册、识别猜拳和复现手势。",
+  "entryPagePath": "pages/index/index",
+  "pages": [
+    "pages/index/index",
+    "pages/offline/index",
+    "pages/coach/index"
+  ],
+  "permissions": [
+    "INTERNET",
+    "CREATE_MEDIA_IMAGES"
+  ],
+  "window": {
+    "navigationBarTitleText": "神来一手"
+  },
+  "engine": ">=0.20.0"
+}

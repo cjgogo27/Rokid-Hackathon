@@ -1,0 +1,19 @@
+{
+  "agentName": "GlassSOP",
+  "agentDesc": "看着你做一遍，自动生成可执行的操作手册（SOP）与机器人示教轨迹",
+  "pages": [
+    "pages/index/index",
+    "pages/capture/index"
+  ],
+  "permissions": [
+    "CAMERA",
+    "RECORD_AUDIO",
+    "INTERNET"
+  ],
+  "window": {
+    "navigationBarTitleText": "GlassSOP",
+    "viewport": {
+      "width": "device-width"
+    }
+  }
+}

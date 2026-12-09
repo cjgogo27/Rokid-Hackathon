@@ -1,0 +1,19 @@
+{
+  "agentName": "镜上动作助手",
+  "agentDesc": "用眼镜记录图文操作手册、练习和纠正手势，也能让 DexH13 灵巧手猜拳或模仿眼前的动作。",
+  "entryPagePath": "pages/index/index",
+  "pages": [
+    "pages/index/index",
+    "pages/rps/index",
+    "pages/coach/index"
+  ],
+  "permissions": [
+    "CAMERA",
+    "INTERNET",
+    "CREATE_MEDIA_IMAGES"
+  ],
+  "window": {
+    "navigationBarTitleText": "镜上动作助手"
+  },
+  "engine": ">=0.20.0"
+}

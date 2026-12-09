@@ -1,0 +1,5 @@
+# 打包时排除与运行时无关的文件
+.gitignore
+node_modules/
+.aix/
+bundle.aix

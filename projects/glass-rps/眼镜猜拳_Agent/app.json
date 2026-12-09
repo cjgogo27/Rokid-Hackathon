@@ -1,0 +1,8 @@
+{
+  "agentName": "眼镜猜拳",
+  "agentDesc": "用眼镜观察对方手势，控制 DexH13 做出赢这一轮的手势。",
+  "entryPagePath": "pages/index/index",
+  "pages": ["pages/index/index"],
+  "permissions": ["CAMERA", "INTERNET"],
+  "window": { "navigationBarTitleText": "眼镜猜拳" }
+}

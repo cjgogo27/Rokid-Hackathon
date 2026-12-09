@@ -1,0 +1,8 @@
+{
+  "name": "minddial-aiui",
+  "version": "1.1.0",
+  "description": "号码轮选与头动确认，适配 Rokid Glasses。",
+  "main": "app.js",
+  "type": "module",
+  "dependencies": {}
+}

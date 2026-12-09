@@ -1,0 +1,5 @@
+The hand tracker contains the original binary16 constants of MediaPipe palm_detection_lite.tflite and hand_landmark_lite.tflite. The WebAssembly module expands them to Float32 at startup and runs scalar inference in bounded batches.
+MediaPipe Authors / Google LLC. Apache License 2.0. See LICENSE.txt.
+https://storage.googleapis.com/mediapipe-assets/palm_detection_lite.tflite
+https://storage.googleapis.com/mediapipe-assets/hand_landmark_lite.tflite
+The WebAssembly module performs local inference and contains no network imports.

@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+def serverUrl = (project.findProperty('minddialServer') ?: 'http://192.168.1.10:8765').toString()
+
+android {
+    namespace 'com.minddial.phone'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.minddial.phone"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "DEFAULT_SERVER", "\"${serverUrl}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+}
